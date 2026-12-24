@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gölge Koltuk: otobüste hangi tarafa oturmalı?</title>
+<meta name="description" content="Nereden nereye, saat kaçta? Güneşin otobüsün hangi tarafından vuracağını gör, gölge tarafa otur.">
+<meta property="og:title" content="Gölge Koltuk">
+<meta property="og:description" content="Otobüste hangi tarafa oturursan güneş yemezsin?">
+<meta property="og:image" content="https://deenizacar.github.io/golge-koltuk/docs/masaustu.png">
+<meta name="theme-color" content="#12323d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312323d'/><circle cx='22' cy='10' r='5' fill='%23ff8a3c'/><path d='M6 13h11v13H6z' fill='%23eef4ee'/></svg>">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="sahne" aria-hidden="true"></div>
+<main>
+  <section class="bilet" aria-label="Yolculuk bilgileri">
+    <h1>Otobüste hangi tarafa oturmalı?</h1>
+    <form id="form">
+      <label class="nereden">Nereden<select id="bas"></select></label>
+      <button type="button" id="cevir" aria-label="Kalkış ve varışı değiştir" title="Yönü çevir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button>
+      <label class="nereye">Nereye<select id="son"></select></label>
+      <label>Tarih<input type="date" id="tarih" required></label>
+      <label>Kalkış<input type="time" id="saat" required></label>
+    </form>
+    <div class="yirtik" aria-hidden="true"></div>
+    <div class="cevap" aria-live="polite">
+      <div class="secim" role="group" aria-label="Ne istiyorsun?">
+        <button type="button" data-mod="golge" aria-pressed="true">Gölge istiyorum</button>
+        <button type="button" data-mod="gunes" aria-pressed="false">Güneş istiyorum</button>
+      </div>
+      <p id="taraf"></p>
+      <p id="neden"></p>
+      <svg id="harita" role="img" aria-label="Güzergah"></svg>
+      <p class="ozet" id="ozet"></p>
+    </div>
+  </section>
+  <section class="zaman" aria-label="Yolculuk zamanı">
+    <div class="zaman-ust">
+      <button type="button" id="oynat" aria-label="Oynat"></button>
+      <output id="an"></output>
+      <span id="durum"></span>
+    </div>
+    <div class="serit"><canvas id="serit"></canvas><input type="range" id="kaydir" min="0" max="1000" value="0" aria-label="Yolculuğun anı"></div>
+    <div class="lejant"><span class="l">Soldan güneş</span><span class="r">Sağdan güneş</span><span class="n">Önden, arkadan ya da tepeden</span><span class="g">Gece</span></div>
+  </section>
+</main>
+<noscript>Bu sayfa JavaScript ile çalışır.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
