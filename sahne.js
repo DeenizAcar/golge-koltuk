@@ -7,8 +7,8 @@ const kar = (a, b, t) => a + (b - a) * Math.min(1, Math.max(0, t));
 
 // Güneş yüksekliğine göre gökyüzü: [alt, tepe, ufuk, zemin ışığı, güneş rengi, güneş gücü, ortam gücü]
 const GOK = [
-  [-14, '#050d1c', '#0d2036', '#0c1a22', '#8fb4ff', 0, 0.5],
-  [-5, '#14284e', '#7a4a5e', '#1d2b36', '#ff9a5a', 0, 0.75],
+  [-14, '#0c1c3a', '#2b4d74', '#22343c', '#9fc0ff', 1.1, 1.5],
+  [-5, '#14284e', '#7a4a5e', '#1d2b36', '#ff9a5a', 0, 1.0],
   [0.5, '#35588c', '#ff9d5c', '#4d4a48', '#ff8a3c', 1.3, 0.9],
   [9, '#4c8fc4', '#ffd9a0', '#6f7a62', '#ffc27a', 3.4, 1.0],
   [28, '#3f94d6', '#cfe9f2', '#7f9468', '#fff0d2', 4.4, 1.15],
@@ -228,7 +228,7 @@ export function sahneKur(kap) {
     ortam.color.copy(u.ufuk.value).lerp(u.tepe.value, 0.35); ortam.groundColor.copy(a.z).lerp(b.z, t);
     ortam.intensity = kar(a.o, b.o, t) * 2.5;
     gun.color.copy(u.gr.value); gun.intensity = kar(a.s, b.s, t);
-    icIsik.intensity = kar(26, 0, (alt + 3) / 6);
+    icIsik.intensity = kar(34, 0, (alt + 3) / 6);
   };
 
   const acilar = (a, b, k) => a + ((((b - a) % 360) + 540) % 360 - 180) * k;
@@ -238,7 +238,7 @@ export function sahneKur(kap) {
     const k = ilk ? 1 : 1 - Math.exp(-dt * 5); ilk = false;
     su.goreli = acilar(su.goreli, hedef.goreli, k); su.yon = acilar(su.yon, hedef.yon, k); su.alt += (hedef.alt - su.alt) * k;
     gokUygula(su.alt);
-    const h = Math.max(su.alt, 0.8) * R, g = su.goreli * R;
+    const h = (su.alt < -5 ? 48 : Math.max(su.alt, 0.8)) * R, g = su.goreli * R; // gece ışığı ay gibi yukarıdan
     const v = new T.Vector3(Math.sin(g) * Math.cos(h), Math.sin(h), -Math.cos(g) * Math.cos(h));
     gokMat.uniforms.gun.value.set(Math.sin(g) * Math.cos(su.alt * R), Math.sin(su.alt * R), -Math.cos(g) * Math.cos(su.alt * R));
     gun.target.position.set(bus.position.x, 1.5, 0); gun.position.copy(gun.target.position).addScaledVector(v, 60);
